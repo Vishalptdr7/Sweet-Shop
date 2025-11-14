@@ -32,27 +32,28 @@ export function RealTimeNotifications() {
     const simulateNotifications = () => {
       const sampleNotifications = [
         {
-          id: "1",
+          id: "1-" + Date.now() + "-" + Math.random(),
           type: "success" as const,
           title: "Order Successful!",
           message: "Your order #1234 has been placed.",
           timestamp: Date.now(),
         },
         {
-          id: "2",
+          id: "2-" + Date.now() + "-" + Math.random(),
           type: "info" as const,
           title: "New Feature",
           message: "Real-time inventory tracking is now available.",
           timestamp: Date.now() + 1000,
         },
         {
-          id: "3",
+          id: "3-" + Date.now() + "-" + Math.random(),
           type: "warning" as const,
           title: "Low Stock Alert",
           message: "Caramel Apples is running low.",
           timestamp: Date.now() + 2000,
         },
-      ]
+      ];
+
 
       sampleNotifications.forEach((notification, index) => {
         setTimeout(() => {

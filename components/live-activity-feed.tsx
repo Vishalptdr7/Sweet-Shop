@@ -42,13 +42,20 @@ export function LiveActivityFeed() {
       }
 
       return {
-        id: Date.now().toString(),
+        id: Date.now().toString() + "-" + Math.random().toString(36).slice(2),
         type,
         message: messages[type],
         timestamp: Date.now(),
-        product: type !== "visitor" ? products[Math.floor(Math.random() * products.length)] : undefined,
-        location: type === "visitor" ? locations[Math.floor(Math.random() * locations.length)] : undefined,
-      }
+        product:
+          type !== "visitor"
+            ? products[Math.floor(Math.random() * products.length)]
+            : undefined,
+        location:
+          type === "visitor"
+            ? locations[Math.floor(Math.random() * locations.length)]
+            : undefined,
+      };
+
     }
 
     // Add initial activities
